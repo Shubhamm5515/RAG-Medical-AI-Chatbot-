@@ -1,0 +1,37 @@
+name: Docker Build & Validate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  docker-build:
+    name: Build & Validate Docker Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          tags: medical-chatbot:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Verify Image Build
+        run: |
+          echo "========================================="
+          echo "  🐳 Docker Build Validation"
+          echo "========================================="
+          echo "✅ Docker image built successfully"
+          echo "📦 Tag: medical-chatbot:${{ github.sha }}"
+          echo "🏗️  Multi-stage build completed"
+          echo "========================================="

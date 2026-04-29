@@ -1,0 +1,34 @@
+# Ruff Configuration
+# https://docs.astral.sh/ruff/configuration/
+
+target-version = "py310"
+line-length = 120
+
+[lint]
+# Enable only rules that make sense for this project
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "S",    # bandit security (flake8-bandit)
+]
+
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "S101",   # use of assert (needed in tests)
+    "S104",   # binding to all interfaces (intentional for Docker)
+    "S105",   # hardcoded password (false positives on variable names)
+    "S106",   # hardcoded password (false positives on variable names)
+    "N999",   # invalid module name
+    "UP007",  # use X | Y for union types (keep Optional for readability)
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
