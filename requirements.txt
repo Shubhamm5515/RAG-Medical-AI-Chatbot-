@@ -1,0 +1,35 @@
+# Core Framework
+fastapi==0.115.5
+uvicorn[standard]==0.34.0
+python-dotenv==1.0.1
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# LangChain Ecosystem - let uv resolve compatible versions
+langchain>=0.3.0,<0.4.0
+langchain-community>=0.3.0,<0.4.0
+langchain-core>=0.3.0,<0.4.0
+langchain-openai>=0.2.0,<0.3.0
+langchain-pinecone>=0.2.0,<0.3.0
+
+# Vector Store & Embeddings
+pinecone>=5.0.0,<6.0.0
+sentence-transformers>=3.0.0,<4.0.0
+
+# Document Processing
+pypdf>=5.0.0,<6.0.0
+
+# Additional Dependencies
+torch>=2.0.0
+transformers>=4.30.0
+numpy>=1.24.0
+
+# Caching & Performance
+redis>=5.0.0
+aiofiles>=24.0.0
+
+# Monitoring & Logging
+python-json-logger>=2.0.0
+prometheus-client>=0.21.0
+
+-e .
